@@ -1,0 +1,728 @@
+/* ================= GLOBAL STYLES ================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --blue: #004d98;
+    --garnet: #a50044;
+    --gold: #edbb00;
+    --dark-blue: #001e44;
+    --white: #ffffff;
+    --gray: #333333;
+    --light-gray: #f4f4f9;
+}
+
+body {
+    color: var(--gray);
+    background-color: var(--light-gray);
+    overflow-x: hidden;
+}
+
+.bg-dark-theme {
+    background-color: #0b1426;
+    color: #e0e0e0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ================= EFFECT LOADING TRANSISI HALAMAN ================= */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #001e44; /* Warna biru gelap Barca */
+    z-index: 99999; /* Memastikan menutupi semua elemen web */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* Animasi Spinner Bulat Emas */
+.loader-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--gold);
+    animation: putarLoader 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+.page-loader p {
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-size: 1.1rem;
+}
+
+/* Kelas untuk memudarkan loader saat halaman siap */
+.page-loader.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes putarLoader {
+    to { transform: rotate(360deg); }
+}
+
+/* ================= HEADER & NAV ================= */
+header {
+    background-color: var(--dark-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    border-bottom: 3px solid var(--gold);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    height: 45px;
+    width: auto;
+}
+
+.logo-text {
+    color: var(--white);
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+nav a.nav-special {
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+nav a.nav-special:hover {
+    background-color: var(--gold);
+    color: var(--dark-blue);
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(0, 30, 68, 0.75), rgba(165, 0, 68, 0.75)), 
+                url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-logo-wrapper {
+    margin-bottom: 20px;
+}
+
+.hero-logo {
+    height: 120px;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--garnet);
+    color: var(--white);
+    padding: 12px 35px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(165, 0, 68, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--gold);
+    color: var(--dark-blue);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(237, 187, 0, 0.4);
+}
+
+/* ================= SEJARAH ================= */
+.sejarah-section {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.sejarah-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--blue);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.sejarah-content {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.sejarah-img {
+    flex: 1;
+}
+
+.sejarah-img img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.sejarah-text {
+    flex: 1.2;
+}
+
+.sejarah-text h3 {
+    font-size: 1.8rem;
+    color: var(--garnet);
+    margin-bottom: 15px;
+}
+
+.sejarah-text p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #555555;
+    margin-bottom: 15px;
+}
+
+/* ================= FILOSOFI TEASER SECTION ================= */
+.filosofi-teaser-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #001e44 0%, #004d98 100%);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.filosofi-teaser-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(165, 0, 68, 0.25) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.teaser-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.teaser-header h2 {
+    font-size: 2.5rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.teaser-header p {
+    font-size: 1.1rem;
+    color: #e0e0e0;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 2;
+}
+
+.teaser-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(5px);
+}
+
+.teaser-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--gold);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.teaser-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.teaser-card h3 {
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.teaser-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #dddddd;
+}
+
+.teaser-cta {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-teaser-filosofi {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--garnet) 0%, #7d0033 100%);
+    color: #ffffff;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(165, 0, 68, 0.4);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-teaser-filosofi:hover {
+    background: transparent;
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(237, 187, 0, 0.3);
+}
+
+/* ================= PEMAIN SECTION ================= */
+.pemain-section {
+    padding: 80px 0;
+    background-color: var(--light-gray);
+}
+
+.pemain-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 50px;
+}
+
+.pemain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.pemain-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pemain-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.pemain-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.pemain-info {
+    padding: 20px;
+}
+
+.pemain-info h3 {
+    font-size: 1.3rem;
+    color: var(--dark-blue);
+    margin-bottom: 5px;
+}
+
+.posisi {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--garnet);
+    margin-bottom: 10px;
+}
+
+.deskripsi {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* ================= LEGENDA SECTION ================= */
+.legenda-section {
+    padding: 80px 0;
+    background-color: #0d0f12;
+    color: var(--white);
+}
+
+.legenda-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section-subtitle-gold {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #cccccc;
+    margin-bottom: 50px;
+}
+
+.legenda-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.legenda-card {
+    background-color: #161a1f;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(237, 187, 0, 0.15);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.legenda-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 25px rgba(237, 187, 0, 0.15);
+}
+
+.badge-gold {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--gold);
+    color: #111;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.legenda-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: filter 0.3s ease;
+}
+
+.legenda-card:hover img {
+    filter: grayscale(0%);
+}
+
+.legenda-info {
+    padding: 20px;
+}
+
+.legenda-info h3 {
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+.peran {
+    color: #999;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.deskripsi-legenda {
+    font-size: 0.85rem;
+    color: #cccccc;
+    line-height: 1.5;
+}
+
+/* ================= LEMARI TROFI ================= */
+.trofi-section {
+    padding: 80px 0;
+    background-color: var(--white);
+    text-align: center;
+}
+
+.trofi-section h2 {
+    font-size: 2.5rem;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.trofi-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 45px;
+    flex-wrap: wrap;
+}
+
+.trofi-box {
+    background-color: var(--light-gray);
+    border: 2px solid #eaeaea;
+    border-radius: 12px;
+    padding: 30px;
+    width: 220px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.trofi-box:hover {
+    transform: scale(1.08);
+    background-color: #f7f3e3;
+    border-color: var(--gold);
+}
+
+.trofi-icon {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.trofi-box h3 {
+    color: var(--dark-blue);
+    font-size: 1.2rem;
+}
+
+.trofi-detail {
+    margin-top: 40px;
+    background-color: #fafafa;
+    border-left: 5px solid var(--gold);
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.trofi-detail h3 {
+    font-size: 1.6rem;
+    color: var(--blue);
+    margin-bottom: 5px;
+}
+
+#trofi-jumlah {
+    font-weight: 700;
+    color: var(--garnet);
+    margin-bottom: 15px;
+}
+
+#trofi-deskripsi {
+    line-height: 1.6;
+    color: #555555;
+}
+
+/* ================= FILOSOFI DETAIL PAGE ONLY ================= */
+.filosofi-header-hero {
+    padding: 100px 0;
+    background: linear-gradient(rgba(11, 20, 38, 0.85), rgba(11, 20, 38, 0.85)), 
+                url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+}
+
+.filosofi-header-hero h1 {
+    font-size: 3.5rem;
+    color: var(--gold);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.tagline {
+    font-style: italic;
+    font-size: 1.3rem;
+    color: #e0e0e0;
+}
+
+.filosofi-detail-section {
+    padding: 80px 0;
+}
+
+.pilar-detail-box {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 60px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px;
+    align-items: flex-start;
+}
+
+.pilar-num {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--gold);
+    opacity: 0.8;
+    line-height: 1;
+}
+
+.pilar-info-content h2 {
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.pilar-info-content p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #cccccc;
+    margin-bottom: 15px;
+}
+
+.pilar-info-content ul {
+    list-style-type: none;
+    margin-left: 10px;
+}
+
+.pilar-info-content ul li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 20px;
+    color: #e0e0e0;
+}
+
+.pilar-info-content ul li::before {
+    content: "🔵";
+    position: absolute;
+    left: 0;
+    font-size: 0.8rem;
+    top: 2px;
+}
+
+.pilar-info-content blockquote {
+    font-style: italic;
+    border-left: 4px solid var(--garnet);
+    padding-left: 20px;
+    margin: 20px 0;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background-color: var(--dark-blue);
+    color: var(--white);
+    text-align: center;
+    padding: 30px;
+    border-top: 5px solid var(--garnet);
+    font-size: 0.95rem;
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .sejarah-content {
+        flex-direction: column;
+    }
+    .teaser-grid, .pemain-grid, .legenda-grid {
+        grid-template-columns: 1fr;
+    }
+    .pilar-detail-box {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
